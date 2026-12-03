@@ -274,7 +274,7 @@ things differ from a plain light group: who its members are, and what
 <pre><code class="language-mermaid">flowchart LR
     sub["Flares entry subentry&lt;br/&gt;{automation: registry id,&lt;br/&gt;lights_input: room_target}"] --&gt; inst["FlareInstance"]
     inst --&gt; fl["FlareLight&lt;br/&gt;(LightGroup)"]
-    auto["automation entity&lt;br/&gt;_blueprint_inputs"] --&gt;|"lights_target()"| tgt["target&lt;br/&gt;{area_id: kitchen}"]
+    auto["automation entity&lt;br/&gt;raw_blueprint_inputs"] --&gt;|"lights_target()"| tgt["target&lt;br/&gt;{area_id: kitchen}"]
     tgt --&gt;|"async_track_target_selector_&lt;br/&gt;state_change_event"| mem["members:&lt;br/&gt;the room's lights, minus flares"]
     mem --&gt; fl
 </code></pre>
@@ -294,11 +294,11 @@ value live. A plain automation, not made from a blueprint, stores a
 target instead.</p>
 
 <ul>
-  <li>The inputs come from the automation entity’s private
-<code class="language-plaintext highlighter-rouge">_blueprint_inputs</code> (<code class="language-plaintext highlighter-rouge">flares/automation.py:blueprint_inputs</code>). Its
-<code class="language-plaintext highlighter-rouge">raw_config</code> is the substituted config, so it doesn’t have them. This is
-an accepted risk, kept to that one function, and the behaviour tests
-break if HA changes it.</li>
+  <li>The inputs come from the automation entity’s <code class="language-plaintext highlighter-rouge">raw_blueprint_inputs</code>
+(<code class="language-plaintext highlighter-rouge">flares/automation.py:blueprint_inputs</code>), or its private
+<code class="language-plaintext highlighter-rouge">_blueprint_inputs</code> before Home Assistant 2026.12. Its <code class="language-plaintext highlighter-rouge">raw_config</code> is
+the substituted config, so it doesn’t have them. Reading them is kept to
+that one function, and the behaviour tests break if HA changes it.</li>
   <li>Members are tracked with
 <code class="language-plaintext highlighter-rouge">async_track_target_selector_state_change_event</code>, HA’s own target
 resolution: the same rule as <code class="language-plaintext highlighter-rouge">flare.resolve_target</code>, so a flare’s
@@ -337,12 +337,12 @@ recurse forever.</li>
 automation’s decision. A manual run passes <code class="language-plaintext highlighter-rouge">allow_turn_on</code> and <code class="language-plaintext highlighter-rouge">force</code>,
 so “on” also takes back a room that was overridden.</li>
   <li><strong>“On” with values, and “off”, mark the lights overridden first</strong>,
-with the automation as the room, then send as any light group does.
-Without that, an unclaimed light (every light, once a room goes dark)
-would read <code class="language-plaintext highlighter-rouge">untracked</code>, and the run the change itself triggers would
-take it straight back to the curve. That’s how Siri’s “100 %” got
-dimmed back down. The override claim has a fresh context and no target,
-so it never matches; the room going dark hands the lights back.</li>
+using the automation as the room, then forward the call like a standard light group. Without
+that step, any unclaimed light (including every light in a room that had previously gone dark)
+would read as <code class="language-plaintext highlighter-rouge">untracked</code>, and the automation run triggered by the state change would immediately
+push the lights back to the curve (turning a voice assistant’s “100%” straight back down). The
+override claim has a fresh context and no target, so it never matches; the room going dark
+later releases the lights back to FLARE.</li>
   <li><strong>Off is a plain <code class="language-plaintext highlighter-rouge">light.turn_off</code>, never <code class="language-plaintext highlighter-rouge">flare.turn_off</code>.</strong> A flare’s
 off is the user’s. Recording it as FLARE’s off would let a run landing
 while the room was half-off switch it back on.</li>
