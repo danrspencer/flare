@@ -11,13 +11,14 @@ CI — see `.github/workflows/release.yml`.
 
 ### Added
 
-- **Brightness levels as a percentage or a multiplier.** In the Brightness Template, `'50%'`
-  sets a light to half of full brightness, as `light.turn_on`'s `brightness_pct` does, and
-  `'x0.5'` to half of the schedule's, so it keeps following the curve. The Idle Brightness
-  Template takes percentages too.
-- **The Brightness Template can read `brightness`**, the room's schedule brightness right now,
-  for anything a multiplier can't do, such as keeping a lamp from dropping below a level. The
-  other templates already could.
+- **Percentages and multipliers in Brightness Template.** `'50%'` sets a light to half of full
+  brightness, as `light.turn_on`'s `brightness_pct` does, and `'x0.5'` sets it to half of the
+  schedule's brightness so it keeps following the curve.
+- **Percentages in Idle Brightness Template.** Use percentages like `'5%'` (of full brightness)
+  alongside 0–255 numbers.
+- **`brightness` is available in Brightness Template** if you want to work with the schedule's
+  current brightness (0–255) directly in a template — for example, to keep a lamp from dropping
+  below a minimum level. The other templates could already read it.
 
 ### Fixed
 
