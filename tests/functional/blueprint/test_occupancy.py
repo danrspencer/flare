@@ -84,6 +84,50 @@ class TestOccupancyDrivenOnOff:
 
         assert turn_off_calls == []
 
+    async def test_a_sensor_clearing_before_the_room_is_empty_writes_nothing(
+        self, hass, frozen_time, apply_lighting_calls, scene_turn_on_calls, turn_off_calls, claims_clear_calls
+    ):
+        """The first sensor's Wait time ends while the second's is still
+        running: that run sends nothing, and the second's turns the room off."""
+        occupancy(hass, "binary_sensor.a", "on")
+        occupancy(hass, "binary_sensor.b", "on")
+        light(hass, "light.a", "on")
+        hass.states.async_set("scene.evening_scene", "2024-01-01T00:00:00+00:00", {"entity_id": ["light.a"]})
+        hass.states.async_set("sensor.test_adaptive", "Evening", {"brightness": 150, "color_temp_kelvin": 3000})
+        await hass.async_block_till_done()
+        await setup_room_automation(
+            hass,
+            room_target={"entity_id": ["light.a", "binary_sensor.a", "binary_sensor.b"]},
+            evening_scene="scene.evening_scene",
+            no_motion_wait=20,
+        )
+        # Inside one minute, clear of the ticks.
+        start = dt_util.utcnow().replace(second=0, microsecond=0) + timedelta(minutes=1, seconds=5)
+
+        async def at(seconds):
+            frozen_time.move_to(start + timedelta(seconds=seconds))
+            async_fire_time_changed(hass, dt_util.utcnow())
+            await hass.async_block_till_done()
+
+        await at(0)
+        occupancy(hass, "binary_sensor.a", "off")
+        await at(10)
+        occupancy(hass, "binary_sensor.b", "off")
+        await hass.async_block_till_done()
+        for calls in (apply_lighting_calls, scene_turn_on_calls, turn_off_calls, claims_clear_calls):
+            calls.clear()
+
+        await at(21)  # a's Wait time is up; b has been clear for 11s
+
+        assert apply_lighting_calls == []
+        assert scene_turn_on_calls == []
+        assert claims_clear_calls == []
+        assert turn_off_calls == []
+
+        await at(31)  # b's Wait time is up
+
+        assert turn_off_calls and turn_off_calls[-1].data["entities"] == ["light.a"]
+
     async def test_no_occupancy_sensor_still_updates_an_already_on_light(self, hass, apply_lighting_calls):
         """With no sensor, a light already on means in use."""
         light(hass, "light.a", "on", brightness=190, color_temp_kelvin=4000)

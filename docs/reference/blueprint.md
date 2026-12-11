@@ -299,7 +299,7 @@ changed.
 
 ### What each trigger does
 
-Each update moves the lights that are already on to the curve. Whether it can also switch on
+Each update except `motion_off` moves the lights that are already on to the curve. Whether it can also switch on
 lights in a room where every light is off, or switch lights off, depends on what triggered it:
 
 | ID | Fires when | Can switch lights on in a dark room | Switches lights off |
@@ -307,7 +307,7 @@ lights in a room where every light is off, or switch lights off, depends on what
 | none | you press **Run actions**, turn on the room's [flare](../flares/), or another automation calls `automation.trigger` on it | Always, even above **Lux Threshold** or while **Conditions** aren't met | No |
 | `motion_on` | an occupancy or motion sensor detects someone | Yes, unless the room is above **Lux Threshold** | No |
 | `lux_dark` | the room stops being too bright for **Lux Threshold** | Only while an occupancy or motion sensor is detecting someone | No |
-| `motion_off` | a sensor has been clear for the **Wait Time** | No | Yes, once every sensor in the room has been clear for the **Wait Time** |
+| `motion_off` | a sensor has been clear for the **Wait Time** | No | Yes, once every sensor in the room has been clear for the **Wait Time**. Until then it does nothing |
 | `tick` | the room's regular update, about once a minute | No | Yes, if any are still on once every sensor has been clear for the **Wait Time** |
 | `phase_change` | the schedule moves to another phase | No | Yes, if any are still on once every sensor has been clear for the **Wait Time** |
 | `recovered` | one of the room's lights comes back online | No | No |

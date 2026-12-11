@@ -897,17 +897,25 @@ action:
              and idle_entities | length == 0 }}
     then:
       - stop: "Nothing to turn on"
+  # The cleared triggers' `for:` is per sensor, so each fires once its own
+  # sensor's Wait time is up, even while another sensor still sees someone.
+  # Such a run has nothing to do; the last sensor's turns the room off.
+  - alias: "Stop a motion_off run while the room isn't empty yet"
+    if:
+      - condition: template
+        alias: "Triggered by motion_off"
+        value_template: "{{ trigger_id == 'motion_off' }}"
+      - condition: template
+        alias: "A sensor hasn't been clear for the full Wait time"
+        value_template: "{{ not occupancy_clear_for_wait }}"
+    then:
+      - stop: "Room not empty yet"
   - choose:
-      # The cleared triggers' `for:` is per sensor, so they fire once each
-      # sensor's own Wait time is up, even if another saw motion since.
       - alias: "Motion timed out and the room is confirmed empty"
         conditions:
           - condition: template
             alias: "Triggered by motion_off"
             value_template: "{{ trigger_id == 'motion_off' }}"
-          - condition: template
-            alias: "Every occupancy sensor has been clear for the full Wait time"
-            value_template: "{{ occupancy_clear_for_wait }}"
         sequence:
           # flare.turn_off keeps them FLARE's, so they aren't read as overridden
           # while idle lights keep the room lit.
