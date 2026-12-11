@@ -345,15 +345,28 @@ class TestLuxThresholdAtDusk:
 
         assert lit(apply_lighting_calls)[-1].data["entities"] == ["light.a"]
 
-    async def test_a_sensor_cleared_within_the_wait_time_still_counts_as_someone_there(
+    async def test_a_sensor_cleared_within_the_wait_time_does_not_count_as_someone_there(
         self, hass, apply_lighting_calls
     ):
-        """A PIR goes clear while someone sits still."""
+        """Switching the room's lights off after leaving makes it dark too."""
         await self._bright_room_with_someone_in_it(hass, no_motion_wait=600)
         occupancy(hass, "binary_sensor.occ", "off")
         await hass.async_block_till_done()
 
         illuminance(hass, "sensor.lux", 20)
+        await hass.async_block_till_done()
+
+        assert lit(apply_lighting_calls) == []
+
+    async def test_someone_sitting_still_at_dusk_lights_the_room_when_they_next_move(
+        self, hass, apply_lighting_calls
+    ):
+        await self._bright_room_with_someone_in_it(hass, no_motion_wait=600)
+        occupancy(hass, "binary_sensor.occ", "off")
+        illuminance(hass, "sensor.lux", 20)
+        await hass.async_block_till_done()
+
+        occupancy(hass, "binary_sensor.occ", "on")
         await hass.async_block_till_done()
 
         assert lit(apply_lighting_calls)[-1].data["entities"] == ["light.a"]

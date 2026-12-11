@@ -167,8 +167,10 @@ off lights off even when:
 - [idle brightness](#idle-brightness) would otherwise dim the room.
 
 If someone is still in the room when the light level drops to the threshold or below, the lights
-come on right away. Someone counts as in the room if one of its occupancy or motion sensors is
-detecting them, or stopped detecting them within the **Wait Time**.
+come on right away. Someone counts as in the room only while one of its occupancy or motion
+sensors is detecting them, so switching the lights off just after leaving doesn't light the room
+again as it gets dark. If a motion sensor has stopped detecting someone sitting still, the lights
+come on the next time it detects them.
 
 Lights that are already on continue following the curve or stay in the phase's scene; FLARE never
 switches lights off just because a room is bright. Turning the room on by hand — via the
@@ -222,7 +224,7 @@ warning and no choices: use **⋮ → Edit in YAML** and type the ID, as in the 
 | `tick` | the room's regular update, about once a minute |
 | `motion_on` | an occupancy or motion sensor detects someone |
 | `motion_off` | a sensor has been clear for the **Wait Time** |
-| `lux_dark` | the room stops being too bright for **Lux Threshold**, with someone there |
+| `lux_dark` | the room stops being too bright for **Lux Threshold**, with a sensor detecting someone |
 | `recovered` | one of the room's lights comes back online |
 | `extra` | an entity in **Additional Trigger Entities** changes (deprecated) |
 | your own | one of your **Additional Triggers** fires: the ID you give it, or its position if it has none |
@@ -304,7 +306,7 @@ been clear for the **Wait Time**.
 
 While every light FLARE controls in **Lights & Occupancy** is off, the only things that turn any
 of them on are a sensor detecting someone, running the automation by hand, the room dropping below
-**Lux Threshold** while someone is in it, and [idle brightness](#idle-brightness). Once at least
+**Lux Threshold** while a sensor detects someone, and [idle brightness](#idle-brightness). Once at least
 one light is on, any update can turn on the others. That way, a phase change never lights up an
 empty room, and a bulb that comes back online stays off if the rest of the room is off. On each
 regular update or phase change while the room has been empty for the **Wait Time**, if any light
