@@ -951,8 +951,10 @@ user's emphatic, standing position. `lux_dark` is the one the user asked
 for (*"if the lux drops below the threshold and someone is there it
 should come on"*): a room Lux Threshold kept dark has no other way to
 light for someone sitting there, since the motion_on it blocked doesn't
-fire again while the sensor stays on. "Someone there" is a sensor on or
-within the Wait time, as for the room emptying. Note
+fire again while the sensor stays on. "Someone there" is a sensor on
+now, not within the Wait time: switching the room's own lights off makes
+it dark too, and the Wait time after someone left relit it. Someone
+sitting still under a PIR gets the room at their next motion_on. Note
 `automation.trigger` from another automation counts as a manual run, so
 anyone wanting an event to light a room writes their own automation.
 

@@ -131,7 +131,7 @@ allow_turn_on = manual_run
              or trigger.id == 'motion_on'
              or occupied                       # a light in the room is already on
              or (trigger.id == 'lux_dark' and not too_bright
-                 and someone is in the room)
+                 and a sensor is on)
 ```
 
 It must never gain a new way to become true without the user asking for

@@ -35,7 +35,7 @@ def test_the_reference_page_lists_exactly_the_trigger_ids():
     from tests.support import REPO_ROOT
 
     page = (REPO_ROOT / "docs" / "reference" / "blueprint.md").read_text()
-    table = page.split("### Trigger IDs", 1)[1].split("\n## ", 1)[0]
+    table = page.split("### What each trigger does", 1)[1].split("\n## ", 1)[0]
     documented = set(re.findall(r"^\| `([a-z_]+)` \|", table, re.M))
     own = {trigger["id"] for trigger in load_blueprint()["trigger"] if "id" in trigger}
     assert documented == own

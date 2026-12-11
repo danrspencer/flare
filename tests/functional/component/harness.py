@@ -14,6 +14,7 @@ from homeassistant.core import Context, HomeAssistant
 from homeassistant.helpers import area_registry as ar
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers import label_registry as lr
 from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.flare import async_setup_entry
@@ -102,6 +103,9 @@ async def claims_record(hass: HomeAssistant, entities: list[str], *, targets=Non
 
 async def label_two_step(hass: HomeAssistant, entity_id: str) -> None:
     """Puts the no_combined_transition label on the entity itself."""
+    labels = lr.async_get(hass)
+    if labels.async_get_label("no_combined_transition") is None:
+        assert labels.async_create("no_combined_transition").label_id == "no_combined_transition"
     domain, object_id = entity_id.split(".", 1)
     er.async_get(hass).async_get_or_create(domain, "test", object_id, suggested_object_id=object_id)
     er.async_get(hass).async_update_entity(entity_id, labels={"no_combined_transition"})

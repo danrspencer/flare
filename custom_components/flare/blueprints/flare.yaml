@@ -819,9 +819,10 @@ action:
         {{ resolved_entities | reject('in', hands_off_entities)
            | select('is_state', 'on') | list | count > 0 }}
       # THE gate for switching a light on: motion, a manual run, the room
-      # already in use, or the room getting dark enough while someone is in it
-      # (Lux Threshold, at the user's request). Only two things may switch a
-      # light on:
+      # already in use, or the room getting dark enough while a sensor detects
+      # someone (Lux Threshold, at the user's request). Not within the Wait
+      # time: the room's own lights going off makes it dark too. Only two
+      # things may switch a light on:
       #
       #   scene.turn_on / flare.apply_lighting - inside default:'s single
       #     `if allow_turn_on` block.
@@ -840,7 +841,7 @@ action:
            or occupied
            or (trigger_id == 'lux_dark'
                and not too_bright
-               and room_occupancy_entities | length > 0 and not occupancy_clear_for_wait) }}
+               and room_occupancy_entities | select('is_state', 'on') | list | count > 0) }}
       # Retried by self-heal. Excludes hands-off and idle lights.
       entities_still_on: >
         {{ resolved_entities | select('is_state', 'on')

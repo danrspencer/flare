@@ -7,6 +7,16 @@ The version in `custom_components/flare/manifest.json` is what
 HACS shows as installed, so it and the release tag are checked against each other in
 CI — see `.github/workflows/release.yml`.
 
+## [2.2.1] - Unreleased
+
+### Fixed
+
+- **Switching a room's lights off just after leaving could turn them straight back on.** With
+  **Lux Threshold** set, the room getting darker lights it while someone is there, and that
+  counted anyone who had left within the **Wait Time**. A room whose own lights kept it above
+  the threshold went dark when they were switched off, and came back on a few seconds later. The
+  room now has to have a sensor detecting someone. Thanks to John for the detailed report.
+
 ## [2.2.0] - Unreleased
 
 ### Added
