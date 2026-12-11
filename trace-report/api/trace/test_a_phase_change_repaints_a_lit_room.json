@@ -4,7 +4,7 @@
   "traces": [
     {
       "last_step": "action/3/default/4/if/condition/0",
-      "run_id": "77bd29c9365f4edeff7aa289c5a80a7d",
+      "run_id": "27f781e168fbe73b8afba9f90b830b86",
       "state": "stopped",
       "script_execution": "finished",
       "timestamp": {
@@ -34,7 +34,7 @@
                 "last_reported": "2026-12-12T03:00:02+00:00",
                 "last_updated": "2026-12-12T03:00:02+00:00",
                 "context": {
-                  "id": "01M9M32XTGG5ZJ9X4MKH9V121G",
+                  "id": "01M9M32XTG6AD5JP009DP8APN4",
                   "parent_id": null,
                   "user_id": null
                 }
@@ -56,7 +56,7 @@
                   "last_reported": "2026-12-12T03:00:02+00:00",
                   "last_updated": "2026-12-12T03:00:02+00:00",
                   "context": {
-                    "id": "01M9M32XTG5Y8NM0WXH2FNENPA",
+                    "id": "01M9M32XTGRFX154Z85FNFVDT9",
                     "parent_id": null,
                     "user_id": null
                   }
@@ -71,7 +71,7 @@
                   "last_reported": "2026-12-12T03:00:02+00:00",
                   "last_updated": "2026-12-12T03:00:02+00:00",
                   "context": {
-                    "id": "01M9M32XTGQN3JV0GDN9GPWVX1",
+                    "id": "01M9M32XTG51V68NDXRH72HD2Y",
                     "parent_id": null,
                     "user_id": null
                   }
@@ -93,7 +93,7 @@
               "lux_threshold": 0,
               "tick_area": null,
               "trigger_id": "motion_on",
-              "schedule": "a1a6918f588bb0516a70578c44aaa935",
+              "schedule": "cb196c730f152ba100d759ede1538005",
               "override_protection_on": true,
               "room_id": "automation.room",
               "adaptive_sensor": "sensor.test_flare",
@@ -146,8 +146,8 @@
             "timestamp": "2026-12-12T03:00:02+00:00",
             "changed_variables": {
               "context": {
-                "id": "01M9M32XTG62SH3V94DZ296E1F",
-                "parent_id": "01M9M32XTGQN3JV0GDN9GPWVX1",
+                "id": "01M9M32XTGRCVT9PZPZH601DW0",
+                "parent_id": "01M9M32XTG51V68NDXRH72HD2Y",
                 "user_id": null
               },
               "room": {
@@ -313,11 +313,11 @@
             "result": {
               "result": false,
               "entities": [
-                "light.hall_lamp",
                 "light.hall_spot_4",
-                "light.hall_pendant",
-                "light.hall_spot_2",
+                "light.hall_lamp",
                 "light.hall_spot_1",
+                "light.hall_spot_2",
+                "light.hall_pendant",
                 "light.hall_spot_3"
               ]
             }
@@ -625,7 +625,7 @@
         },
         "variables": {
           "trigger_id": "{% if trigger is defined and trigger.idx is defined and trigger.idx | int(-1) >= 10 %}additional {%- elif trigger is defined and trigger.id is defined %}{{ trigger.id }} {%- else %}{{ none }}{% endif %}",
-          "schedule": "a1a6918f588bb0516a70578c44aaa935",
+          "schedule": "cb196c730f152ba100d759ede1538005",
           "override_protection_on": true,
           "room_id": "{{ this.entity_id if override_protection_on else none }}",
           "adaptive_sensor": "{{ device_entities(schedule) | select('match', '^sensor\\\\.') | first | default(none) }}\n",
@@ -649,7 +649,7 @@
             "id": "phase_change",
             "trigger": "event.received",
             "target": {
-              "device_id": "a1a6918f588bb0516a70578c44aaa935"
+              "device_id": "cb196c730f152ba100d759ede1538005"
             },
             "options": {
               "event_type": [
@@ -1101,7 +1101,7 @@
         "use_blueprint": {
           "path": "flare/flare.yaml",
           "input": {
-            "schedule": "a1a6918f588bb0516a70578c44aaa935",
+            "schedule": "cb196c730f152ba100d759ede1538005",
             "room_target": {
               "entity_id": [
                 "light.hall_pendant",
@@ -1117,14 +1117,14 @@
         }
       },
       "context": {
-        "id": "01M9M32XTG62SH3V94DZ296E1F",
-        "parent_id": "01M9M32XTGQN3JV0GDN9GPWVX1",
+        "id": "01M9M32XTGRCVT9PZPZH601DW0",
+        "parent_id": "01M9M32XTG51V68NDXRH72HD2Y",
         "user_id": null
       }
     },
     {
-      "last_step": "action/3/default/4/if/condition/0",
-      "run_id": "794f3fe4320e05469287da1419a98942",
+      "last_step": "action/3/default/3/then/1/then/0",
+      "run_id": "a12d2fb43fda4c511a919d9ac8d3e79d",
       "state": "stopped",
       "script_execution": "finished",
       "timestamp": {
@@ -1154,8 +1154,8 @@
                 "last_reported": "2026-12-12T03:00:02+00:00",
                 "last_updated": "2026-12-12T03:00:02+00:00",
                 "context": {
-                  "id": "01M9M32XTG62SH3V94DZ296E1F",
-                  "parent_id": "01M9M32XTGQN3JV0GDN9GPWVX1",
+                  "id": "01M9M32XTGRCVT9PZPZH601DW0",
+                  "parent_id": "01M9M32XTG51V68NDXRH72HD2Y",
                   "user_id": null
                 }
               },
@@ -1182,7 +1182,7 @@
               "lux_threshold": 0,
               "tick_area": null,
               "trigger_id": "tick",
-              "schedule": "a1a6918f588bb0516a70578c44aaa935",
+              "schedule": "cb196c730f152ba100d759ede1538005",
               "override_protection_on": true,
               "room_id": "automation.room",
               "adaptive_sensor": "sensor.test_flare",
@@ -1194,7 +1194,7 @@
                 "Evening",
                 "Night"
               ],
-              "phase": "Evening",
+              "phase": "Night",
               "prefer_rgb_color": true,
               "script_transition": 5,
               "manual_run": false,
@@ -1235,7 +1235,7 @@
             "timestamp": "2026-12-12T06:00:02+00:00",
             "changed_variables": {
               "context": {
-                "id": "01M9MDCGPGX66YT2HZY2K1X3F4",
+                "id": "01M9MDCGPGHA2K85CD149GXS73",
                 "parent_id": null,
                 "user_id": null
               },
@@ -1297,7 +1297,7 @@
               "room_lux_entities": [],
               "too_bright": false,
               "lux_blocked_entities": [],
-              "brightness": 180,
+              "brightness": 80,
               "template_brightness_levels": {},
               "morning_exclude_lights": [],
               "day_exclude_lights": [],
@@ -1307,11 +1307,11 @@
               "template_brightness_map": {},
               "brightness_levels": {},
               "hands_off_entities": [],
-              "color_temp_kelvin": 3200,
+              "color_temp_kelvin": 2700,
               "rgb_color": [
                 255,
-                184,
-                123
+                167,
+                87
               ],
               "template_idle_brightness": {},
               "morning_idle_brightness": 0,
@@ -1648,12 +1648,12 @@
                     "light.hall_spot_4"
                   ],
                   "brightness_levels": {},
-                  "brightness": 180,
-                  "color_temp_kelvin": 3200,
+                  "brightness": 80,
+                  "color_temp_kelvin": 2700,
                   "rgb_color": [
                     255,
-                    184,
-                    123
+                    167,
+                    87
                   ],
                   "transition": 5,
                   "prefer_rgb_color": true,
@@ -1671,31 +1671,6 @@
                 "target": {}
               },
               "running_script": false
-            }
-          }
-        ],
-        "action/3/default/4": [
-          {
-            "path": "action/3/default/4",
-            "timestamp": "2026-12-12T06:00:02+00:00"
-          }
-        ],
-        "action/3/default/4/if": [
-          {
-            "path": "action/3/default/4/if",
-            "timestamp": "2026-12-12T06:00:02+00:00",
-            "result": {
-              "result": false
-            }
-          }
-        ],
-        "action/3/default/4/if/condition/0": [
-          {
-            "path": "action/3/default/4/if/condition/0",
-            "timestamp": "2026-12-12T06:00:02+00:00",
-            "result": {
-              "result": false,
-              "entities": []
             }
           }
         ]
@@ -1724,7 +1699,7 @@
         },
         "variables": {
           "trigger_id": "{% if trigger is defined and trigger.idx is defined and trigger.idx | int(-1) >= 10 %}additional {%- elif trigger is defined and trigger.id is defined %}{{ trigger.id }} {%- else %}{{ none }}{% endif %}",
-          "schedule": "a1a6918f588bb0516a70578c44aaa935",
+          "schedule": "cb196c730f152ba100d759ede1538005",
           "override_protection_on": true,
           "room_id": "{{ this.entity_id if override_protection_on else none }}",
           "adaptive_sensor": "{{ device_entities(schedule) | select('match', '^sensor\\\\.') | first | default(none) }}\n",
@@ -1748,7 +1723,7 @@
             "id": "phase_change",
             "trigger": "event.received",
             "target": {
-              "device_id": "a1a6918f588bb0516a70578c44aaa935"
+              "device_id": "cb196c730f152ba100d759ede1538005"
             },
             "options": {
               "event_type": [
@@ -2200,7 +2175,7 @@
         "use_blueprint": {
           "path": "flare/flare.yaml",
           "input": {
-            "schedule": "a1a6918f588bb0516a70578c44aaa935",
+            "schedule": "cb196c730f152ba100d759ede1538005",
             "room_target": {
               "entity_id": [
                 "light.hall_pendant",
@@ -2216,14 +2191,14 @@
         }
       },
       "context": {
-        "id": "01M9MDCGPGX66YT2HZY2K1X3F4",
+        "id": "01M9MDCGPGHA2K85CD149GXS73",
         "parent_id": null,
         "user_id": null
       }
     },
     {
       "last_step": "action/3/default/4/if/condition/0",
-      "run_id": "1bc28aa1f1a97cd3ce15a235f112e56d",
+      "run_id": "77fa7cd1e3f499cb50f3da95f802a5e9",
       "state": "stopped",
       "script_execution": "finished",
       "timestamp": {
@@ -2246,14 +2221,14 @@
                   "id": "room",
                   "last_triggered": "2026-12-12T06:00:02+00:00",
                   "mode": "restart",
-                  "current": 0,
+                  "current": 1,
                   "friendly_name": "room"
                 },
                 "last_changed": "2026-12-12T03:00:02+00:00",
                 "last_reported": "2026-12-12T06:00:02+00:00",
                 "last_updated": "2026-12-12T06:00:02+00:00",
                 "context": {
-                  "id": "01M9MDCGPGX66YT2HZY2K1X3F4",
+                  "id": "01M9MDCGPGHA2K85CD149GXS73",
                   "parent_id": null,
                   "user_id": null
                 }
@@ -2283,7 +2258,7 @@
                   "last_reported": "2026-12-12T03:00:02+00:00",
                   "last_updated": "2026-12-12T03:00:02+00:00",
                   "context": {
-                    "id": "01M9M32XTGA5QGVVKS8MY1CQ4J",
+                    "id": "01M9M32XTGQDGHDGQXH30CWHAP",
                     "parent_id": null,
                     "user_id": null
                   }
@@ -2306,7 +2281,7 @@
                   "last_reported": "2026-12-12T06:00:02+00:00",
                   "last_updated": "2026-12-12T06:00:02+00:00",
                   "context": {
-                    "id": "01M9MDCGPG91QCWC1FXRBY2EYR",
+                    "id": "01M9MDCGPG1GF6R0T3A4B0J7VT",
                     "parent_id": null,
                     "user_id": null
                   }
@@ -2328,7 +2303,7 @@
               "lux_threshold": 0,
               "tick_area": null,
               "trigger_id": "phase_change",
-              "schedule": "a1a6918f588bb0516a70578c44aaa935",
+              "schedule": "cb196c730f152ba100d759ede1538005",
               "override_protection_on": true,
               "room_id": "automation.room",
               "adaptive_sensor": "sensor.test_flare",
@@ -2381,8 +2356,8 @@
             "timestamp": "2026-12-12T06:00:02+00:00",
             "changed_variables": {
               "context": {
-                "id": "01M9MDCGPG2R3NBKJXN8KHVKKV",
-                "parent_id": "01M9MDCGPG91QCWC1FXRBY2EYR",
+                "id": "01M9MDCGPG10PGK6RHKX5NQ2HD",
+                "parent_id": "01M9MDCGPG1GF6R0T3A4B0J7VT",
                 "user_id": null
               },
               "room": {
@@ -2870,7 +2845,7 @@
         },
         "variables": {
           "trigger_id": "{% if trigger is defined and trigger.idx is defined and trigger.idx | int(-1) >= 10 %}additional {%- elif trigger is defined and trigger.id is defined %}{{ trigger.id }} {%- else %}{{ none }}{% endif %}",
-          "schedule": "a1a6918f588bb0516a70578c44aaa935",
+          "schedule": "cb196c730f152ba100d759ede1538005",
           "override_protection_on": true,
           "room_id": "{{ this.entity_id if override_protection_on else none }}",
           "adaptive_sensor": "{{ device_entities(schedule) | select('match', '^sensor\\\\.') | first | default(none) }}\n",
@@ -2894,7 +2869,7 @@
             "id": "phase_change",
             "trigger": "event.received",
             "target": {
-              "device_id": "a1a6918f588bb0516a70578c44aaa935"
+              "device_id": "cb196c730f152ba100d759ede1538005"
             },
             "options": {
               "event_type": [
@@ -3346,7 +3321,7 @@
         "use_blueprint": {
           "path": "flare/flare.yaml",
           "input": {
-            "schedule": "a1a6918f588bb0516a70578c44aaa935",
+            "schedule": "cb196c730f152ba100d759ede1538005",
             "room_target": {
               "entity_id": [
                 "light.hall_pendant",
@@ -3362,8 +3337,8 @@
         }
       },
       "context": {
-        "id": "01M9MDCGPG2R3NBKJXN8KHVKKV",
-        "parent_id": "01M9MDCGPG91QCWC1FXRBY2EYR",
+        "id": "01M9MDCGPG10PGK6RHKX5NQ2HD",
+        "parent_id": "01M9MDCGPG1GF6R0T3A4B0J7VT",
         "user_id": null
       }
     }
