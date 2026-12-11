@@ -381,8 +381,10 @@ runs, the action always resolves entities properly with <code class="language-pl
     rt --&gt; vars["variables step:&lt;br/&gt;resolved_entities, levels, idle,&lt;br/&gt;occupancy, allow_turn_on, scenes"]
     vars --&gt; stop{"motion_on, and nothing&lt;br/&gt;off or idle?"}
     stop --&gt;|"yes"| s(["stop"])
-    stop --&gt;|"no"| choose{"choose"}
-    choose --&gt;|"motion_off and every sensor&lt;br/&gt;clear for the Wait time"| off["flare.turn_off(turn_off_entities)&lt;br/&gt;then idle lights dimmed"]
+    stop --&gt;|"no"| stop2{"motion_off, and a sensor&lt;br/&gt;not clear for the Wait time?"}
+    stop2 --&gt;|"yes"| s2(["stop"])
+    stop2 --&gt;|"no"| choose{"choose"}
+    choose --&gt;|"motion_off"| off["flare.turn_off(turn_off_entities)&lt;br/&gt;then idle lights dimmed"]
     choose --&gt;|"tick or phase_change, sensors clear&lt;br/&gt;for the Wait time, something still on"| heal["self-heal:&lt;br/&gt;flare.turn_off(entities_still_on)"]
     choose --&gt;|"default"| cov["scene chosen?&lt;br/&gt;flare.compute_scene_coverage"]
     cov --&gt; idle{"room_is_idle?"}
