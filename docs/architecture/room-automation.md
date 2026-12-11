@@ -81,8 +81,10 @@ flowchart TB
     rt --> vars["variables step:<br/>resolved_entities, levels, idle,<br/>occupancy, allow_turn_on, scenes"]
     vars --> stop{"motion_on, and nothing<br/>off or idle?"}
     stop -->|"yes"| s(["stop"])
-    stop -->|"no"| choose{"choose"}
-    choose -->|"motion_off and every sensor<br/>clear for the Wait time"| off["flare.turn_off(turn_off_entities)<br/>then idle lights dimmed"]
+    stop -->|"no"| stop2{"motion_off, and a sensor<br/>not clear for the Wait time?"}
+    stop2 -->|"yes"| s2(["stop"])
+    stop2 -->|"no"| choose{"choose"}
+    choose -->|"motion_off"| off["flare.turn_off(turn_off_entities)<br/>then idle lights dimmed"]
     choose -->|"tick or phase_change, sensors clear<br/>for the Wait time, something still on"| heal["self-heal:<br/>flare.turn_off(entities_still_on)"]
     choose -->|"default"| cov["scene chosen?<br/>flare.compute_scene_coverage"]
     cov --> idle{"room_is_idle?"}

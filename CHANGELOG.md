@@ -23,6 +23,11 @@ CI — see `.github/workflows/release.yml`.
 - **Saving FLARE's settings could forget which lights it was controlling.** Anything FLARE had
   set in the few seconds before the Settings entry reloaded was lost, so a light just changed by
   hand could be taken back. FLARE now saves as it unloads.
+- **A room with two sensors could leave lights on when it emptied.** Each sensor's **Wait Time**
+  ends on its own, and when the first ended while the other's was still running, the room
+  re-applied its scene and the schedule to every light. Seconds later the second turned the room
+  off, and with that many commands sent together some lights missed the turn-off and stayed on
+  until the next update. The first now does nothing.
 
 ## [2.2.0] - Unreleased
 
