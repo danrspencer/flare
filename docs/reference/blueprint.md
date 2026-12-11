@@ -216,18 +216,8 @@ conditions:
 
 Each of the room's triggers has an ID, which a **Triggered by** condition in **Conditions** can
 check. Home Assistant's editor can't list a blueprint's triggers, so the condition shows a
-warning and no choices: use **⋮ → Edit in YAML** and type the ID, as in the example above.
-
-| ID | Fires when |
-|---|---|
-| `phase_change` | the schedule moves to another phase |
-| `tick` | the room's regular update, about once a minute |
-| `motion_on` | an occupancy or motion sensor detects someone |
-| `motion_off` | a sensor has been clear for the **Wait Time** |
-| `lux_dark` | the room stops being too bright for **Lux Threshold**, with a sensor detecting someone |
-| `recovered` | one of the room's lights comes back online |
-| `extra` | an entity in **Additional Trigger Entities** changes (deprecated) |
-| your own | one of your **Additional Triggers** fires: the ID you give it, or its position if it has none |
+warning and no choices: use **⋮ → Edit in YAML** and type the ID, as in the example above. Every
+ID is listed in [what each trigger does](#what-each-trigger-does).
 
 Give each of your Additional Triggers an ID if a condition needs to tell them apart. Whatever ID
 you give a custom trigger, it still behaves as an additional trigger — naming a trigger
@@ -302,18 +292,42 @@ minute, on the minute.
 ### When lights turn on and off
 
 Lights turn on when a sensor detects someone, and turn off once every sensor in the room has
-been clear for the **Wait Time**.
-
-While every light FLARE controls in **Lights & Occupancy** is off, the only things that turn any
-of them on are a sensor detecting someone, running the automation by hand, the room dropping below
-**Lux Threshold** while a sensor detects someone, and [idle brightness](#idle-brightness). Once at least
-one light is on, any update can turn on the others. That way, a phase change never lights up an
-empty room, and a bulb that comes back online stays off if the rest of the room is off. On each
-regular update or phase change while the room has been empty for the **Wait Time**, if any light
-that shouldn't be idle is still on, FLARE sends the turn-off command again.
+been clear for the **Wait Time**. The table below lists every case.
 
 Running the automation by hand sets every light in the room, including ones someone else has
 changed.
+
+### What each trigger does
+
+Each update moves the lights that are already on to the curve. Whether it can also switch on
+lights in a room where every light is off, or switch lights off, depends on what triggered it:
+
+| ID | Fires when | Can switch lights on in a dark room | Switches lights off |
+|---|---|---|---|
+| none | you press **Run actions**, turn on the room's [flare](../flares/), or another automation calls `automation.trigger` on it | Always, even above **Lux Threshold** or while **Conditions** aren't met | No |
+| `motion_on` | an occupancy or motion sensor detects someone | Yes, unless the room is above **Lux Threshold** | No |
+| `lux_dark` | the room stops being too bright for **Lux Threshold** | Only while an occupancy or motion sensor is detecting someone | No |
+| `motion_off` | a sensor has been clear for the **Wait Time** | No | Yes, once every sensor in the room has been clear for the **Wait Time** |
+| `tick` | the room's regular update, about once a minute | No | Yes, if any are still on once every sensor has been clear for the **Wait Time** |
+| `phase_change` | the schedule moves to another phase | No | Yes, if any are still on once every sensor has been clear for the **Wait Time** |
+| `recovered` | one of the room's lights comes back online | No | No |
+| `extra` | an entity in **Additional Trigger Entities** changes (deprecated) | No | No |
+| your own | one of your **Additional Triggers** fires. Its ID is the one you give it, or its position if it has none | No | No |
+
+A dark room is one where every light FLARE controls in **Lights & Occupancy** is off. Once any
+of them is on, any update that doesn't switch the room off can switch on the others too.
+
+A few things apply to every trigger:
+
+- While the room is above **Lux Threshold**, lights that are off stay off unless you run the
+  automation by hand.
+- While any of the [Conditions](#conditions) isn't met, nothing happens unless you run the
+  automation by hand.
+- Once the room has been empty for the **Wait Time**, lights with an
+  [idle brightness](#idle-brightness) are dimmed to it instead of being switched off, and any
+  update can switch them on at that level.
+- A room with no occupancy or motion sensors is never lit from dark, and never switched off, by
+  itself. Its updates only set lights while one of them is on.
 
 ### Why didn't my light change?
 
