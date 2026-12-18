@@ -13,6 +13,12 @@ Hand a room to a scene and FLARE fills in whatever the scene doesn't cover, and 
 left alone until the room next goes dark. Each room can also have a light of its own for Siri, Alexa or Google,
 so "turn on the kitchen" lights the room for the time of day, not at whatever the bulbs were last set to.
 
+[![Active installations](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fanalytics.home-assistant.io%2Fcustom_integrations.json&query=%24.flare.total&label=active%20installs&color=41bdf5)](https://analytics.home-assistant.io/custom_integrations)
+[![GitHub stars](https://img.shields.io/github/stars/danrspencer/flare.svg?style=flat&label=stars)](https://github.com/danrspencer/flare/stargazers)
+[![Downloads](https://img.shields.io/github/downloads/danrspencer/flare/total.svg)](https://github.com/danrspencer/flare/releases)
+[![Latest release](https://img.shields.io/github/release/danrspencer/flare.svg)](https://github.com/danrspencer/flare/releases)
+[![Home Assistant 2026.11.0 or newer](https://img.shields.io/badge/Home%20Assistant-2026.11.0%2B-41bdf5.svg)](https://danrspencer.github.io/flare/installation/)
+
 [![Open your Home Assistant instance and open FLARE in the Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=danrspencer&repository=flare&category=integration)
 
 [![Setting FLARE up: installing it from the Marketplace, one schedule per floor, every room with lights set up, then the FLARE Lighting dashboard](https://raw.githubusercontent.com/danrspencer/flare/main/docs/assets/img/setup.gif)](https://danrspencer.github.io/flare/installation/)
