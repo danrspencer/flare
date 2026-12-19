@@ -286,6 +286,7 @@ touch. This page follows the same order.</p>
   <li><a href="#how-a-room-behaves" id="markdown-toc-how-a-room-behaves">How a room behaves</a>    <ul>
       <li><a href="#when-the-room-updates" id="markdown-toc-when-the-room-updates">When the room updates</a></li>
       <li><a href="#when-lights-turn-on-and-off" id="markdown-toc-when-lights-turn-on-and-off">When lights turn on and off</a></li>
+      <li><a href="#what-each-trigger-does" id="markdown-toc-what-each-trigger-does">What each trigger does</a></li>
       <li><a href="#why-didnt-my-light-change" id="markdown-toc-why-didnt-my-light-change">Why didn’t my light change?</a></li>
     </ul>
   </li>
@@ -603,8 +604,10 @@ off lights off even when:</p>
 </ul>
 
 <p>If someone is still in the room when the light level drops to the threshold or below, the lights
-come on right away. Someone counts as in the room if one of its occupancy or motion sensors is
-detecting them, or stopped detecting them within the <strong>Wait Time</strong>.</p>
+come on right away. Someone counts as in the room only while one of its occupancy or motion
+sensors is detecting them, so switching the lights off just after leaving doesn’t light the room
+again as it gets dark. If a motion sensor has stopped detecting someone sitting still, the lights
+come on the next time it detects them.</p>
 
 <p>Lights that are already on continue following the curve or stay in the phase’s scene; FLARE never
 switches lights off just because a room is bright. Turning the room on by hand — via the
@@ -661,50 +664,8 @@ doesn’t switch the lights on, while turning off and following the schedule sti
 
 <p>Each of the room’s triggers has an ID, which a <strong>Triggered by</strong> condition in <strong>Conditions</strong> can
 check. Home Assistant’s editor can’t list a blueprint’s triggers, so the condition shows a
-warning and no choices: use <strong>⋮ → Edit in YAML</strong> and type the ID, as in the example above.</p>
-
-<div class="table-wrapper"><table>
-  <thead>
-    <tr>
-      <th>ID</th>
-      <th>Fires when</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">phase_change</code></td>
-      <td>the schedule moves to another phase</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">tick</code></td>
-      <td>the room’s regular update, about once a minute</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">motion_on</code></td>
-      <td>an occupancy or motion sensor detects someone</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">motion_off</code></td>
-      <td>a sensor has been clear for the <strong>Wait Time</strong></td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">lux_dark</code></td>
-      <td>the room stops being too bright for <strong>Lux Threshold</strong>, with someone there</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">recovered</code></td>
-      <td>one of the room’s lights comes back online</td>
-    </tr>
-    <tr>
-      <td><code class="language-plaintext highlighter-rouge">extra</code></td>
-      <td>an entity in <strong>Additional Trigger Entities</strong> changes (deprecated)</td>
-    </tr>
-    <tr>
-      <td>your own</td>
-      <td>one of your <strong>Additional Triggers</strong> fires: the ID you give it, or its position if it has none</td>
-    </tr>
-  </tbody>
-</table></div>
+warning and no choices: use <strong>⋮ → Edit in YAML</strong> and type the ID, as in the example above. Every
+ID is listed in <a href="#what-each-trigger-does">what each trigger does</a>.</p>
 
 <p>Give each of your Additional Triggers an ID if a condition needs to tell them apart. Whatever ID
 you give a custom trigger, it still behaves as an additional trigger — naming a trigger
@@ -889,18 +850,105 @@ minute, on the minute.</p>
     
 
 <p>Lights turn on when a sensor detects someone, and turn off once every sensor in the room has
-been clear for the <strong>Wait Time</strong>.</p>
-
-<p>While every light FLARE controls in <strong>Lights &amp; Occupancy</strong> is off, the only things that turn any
-of them on are a sensor detecting someone, running the automation by hand, the room dropping below
-<strong>Lux Threshold</strong> while someone is in it, and <a href="#idle-brightness">idle brightness</a>. Once at least
-one light is on, any update can turn on the others. That way, a phase change never lights up an
-empty room, and a bulb that comes back online stays off if the rest of the room is off. On each
-regular update or phase change while the room has been empty for the <strong>Wait Time</strong>, if any light
-that shouldn’t be idle is still on, FLARE sends the turn-off command again.</p>
+been clear for the <strong>Wait Time</strong>. The table below lists every case.</p>
 
 <p>Running the automation by hand sets every light in the room, including ones someone else has
 changed.</p>
+<h3 id="what-each-trigger-does">
+  
+  
+    <a href="#what-each-trigger-does" class="anchor-heading" aria-labelledby="what-each-trigger-does"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> What each trigger does
+  
+  
+</h3>
+    
+
+<p>Each update except <code class="language-plaintext highlighter-rouge">motion_off</code> moves the lights that are already on to the curve. Whether it can also switch on
+lights in a room where every light is off, or switch lights off, depends on what triggered it:</p>
+
+<div class="table-wrapper"><table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Fires when</th>
+      <th>Can switch lights on in a dark room</th>
+      <th>Switches lights off</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>none</td>
+      <td>you press <strong>Run actions</strong>, turn on the room’s <a href="../flares/">flare</a>, or another automation calls <code class="language-plaintext highlighter-rouge">automation.trigger</code> on it</td>
+      <td>Always, even above <strong>Lux Threshold</strong> or while <strong>Conditions</strong> aren’t met</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">motion_on</code></td>
+      <td>an occupancy or motion sensor detects someone</td>
+      <td>Yes, unless the room is above <strong>Lux Threshold</strong></td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">lux_dark</code></td>
+      <td>the room stops being too bright for <strong>Lux Threshold</strong></td>
+      <td>Only while an occupancy or motion sensor is detecting someone</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">motion_off</code></td>
+      <td>a sensor has been clear for the <strong>Wait Time</strong></td>
+      <td>No</td>
+      <td>Yes, once every sensor in the room has been clear for the <strong>Wait Time</strong>. Until then it does nothing</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">tick</code></td>
+      <td>the room’s regular update, about once a minute</td>
+      <td>No</td>
+      <td>Yes, if any are still on once every sensor has been clear for the <strong>Wait Time</strong></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">phase_change</code></td>
+      <td>the schedule moves to another phase</td>
+      <td>No</td>
+      <td>Yes, if any are still on once every sensor has been clear for the <strong>Wait Time</strong></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">recovered</code></td>
+      <td>one of the room’s lights comes back online</td>
+      <td>No</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">extra</code></td>
+      <td>an entity in <strong>Additional Trigger Entities</strong> changes (deprecated)</td>
+      <td>No</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td>your own</td>
+      <td>one of your <strong>Additional Triggers</strong> fires. Its ID is the one you give it, or its position if it has none</td>
+      <td>No</td>
+      <td>No</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>A dark room is one where every light FLARE controls in <strong>Lights &amp; Occupancy</strong> is off. Once any
+of them is on, any update that doesn’t switch the room off can switch on the others too.</p>
+
+<p>A few things apply to every trigger:</p>
+
+<ul>
+  <li>While the room is above <strong>Lux Threshold</strong>, lights that are off stay off unless you run the
+automation by hand.</li>
+  <li>While any of the <a href="#conditions">Conditions</a> isn’t met, nothing happens unless you run the
+automation by hand.</li>
+  <li>Once the room has been empty for the <strong>Wait Time</strong>, lights with an
+<a href="#idle-brightness">idle brightness</a> are dimmed to it instead of being switched off, and any
+update can switch them on at that level.</li>
+  <li>A room with no occupancy or motion sensors is never lit from dark, and never switched off, by
+itself. Its updates only set lights while one of them is on.</li>
+</ul>
 <h3 id="why-didnt-my-light-change">
   
   
