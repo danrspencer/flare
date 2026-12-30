@@ -7,6 +7,12 @@ The version in `custom_components/flare/manifest.json` is what
 HACS shows as installed, so it and the release tag are checked against each other in
 CI — see `.github/workflows/release.yml`.
 
+## [2.2.2] - Unreleased
+
+### Fixed
+
+- Fixed an unused property in the blueprint that was being flagged by Spook.
+
 ## [2.2.1] - Unreleased
 
 ### Fixed
