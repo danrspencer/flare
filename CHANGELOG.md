@@ -7,6 +7,15 @@ The version in `custom_components/flare/manifest.json` is what
 HACS shows as installed, so it and the release tag are checked against each other in
 CI — see `.github/workflows/release.yml`.
 
+## [2.2.2] - Unreleased
+
+### Fixed
+
+- **[Spook](https://spook.boo) raised a repair for every room.** The blueprint set
+  `max_exceeded`, which does nothing in the mode it runs in, so Spook reported "The blueprint of
+  ... has settings that do nothing" once per room automation. The setting is gone; rooms behave
+  as before.
+
 ## [2.2.1] - Unreleased
 
 ### Fixed
