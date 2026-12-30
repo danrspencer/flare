@@ -11,10 +11,7 @@ CI — see `.github/workflows/release.yml`.
 
 ### Fixed
 
-- **[Spook](https://spook.boo) raised a repair for every room.** The blueprint set
-  `max_exceeded`, which does nothing in the mode it runs in, so Spook reported "The blueprint of
-  ... has settings that do nothing" once per room automation. The setting is gone; rooms behave
-  as before.
+- Fixed an unused property in the blueprint that was being flagged by Spook.
 
 ## [2.2.1] - Unreleased
 
