@@ -11,7 +11,8 @@ CI — see `.github/workflows/release.yml`.
 
 ### Fixed
 
-- Fixed the deprecation warnings FLARE logged on Home Assistant 2027.1.
+- Home Assistant 2027.1 deprecates the names FLARE used for lights' brightness, colour and
+  transition settings. Moved onto the new names.
 
 ## [2.2.2] - Unreleased
 
