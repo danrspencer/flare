@@ -347,7 +347,7 @@ loop”, not “is a coroutine”.)</p>
   <li><strong>Claims load before the platforms</strong>, so the sensors start with them.</li>
   <li><strong>The services are registered before any platform</strong>, so nothing can
 call one that isn’t there yet.</li>
-  <li><strong>The claim events start inside the sensor platform</strong> (<code class="language-plaintext highlighter-rouge">ClaimEvents.start()</code>).
+  <li><strong>The claim events start inside the sensor platform</strong> (<code class="language-plaintext highlighter-rouge">ClaimEvents.start()</code>, from <code class="language-plaintext highlighter-rouge">tracking/events.py</code>).
 They seed every light’s status on the spot, which also notes the
 mismatch of a claim restored from before a restart.</li>
   <li><strong>Only after that</strong> are rooms restored dark released, so the release is
@@ -515,8 +515,8 @@ the first time a room names a light.</p>
 
 <p><code class="language-plaintext highlighter-rouge">ClaimEvents</code> is reached directly, through the <code class="language-plaintext highlighter-rouge">ClaimListener</code> protocol,
 rather than by signal, because it must refresh before the sensors redraw.
-<code class="language-plaintext highlighter-rouge">_notify()</code> calls it first. It’s a protocol so <code class="language-plaintext highlighter-rouge">tracking/</code> needn’t import
-<code class="language-plaintext highlighter-rouge">sensor.py</code>.</p>
+<code class="language-plaintext highlighter-rouge">_notify()</code> calls it first. It’s a protocol because <code class="language-plaintext highlighter-rouge">tracking/events.py</code>
+imports <code class="language-plaintext highlighter-rouge">claims.py</code>, not the other way round.</p>
 <h2 id="contexts-telling-flares-writes-apart">
   
   

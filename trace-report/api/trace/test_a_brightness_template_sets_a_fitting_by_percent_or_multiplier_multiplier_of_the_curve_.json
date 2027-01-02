@@ -4,7 +4,7 @@
   "traces": [
     {
       "last_step": "action/4/default/4/if/condition/0",
-      "run_id": "8785c52c4cca0a494b2e7185aaddd2c4",
+      "run_id": "fbbccce9418d890ade8e46b7536baa4a",
       "state": "stopped",
       "script_execution": "finished",
       "timestamp": {
@@ -34,7 +34,7 @@
                 "last_reported": "2027-01-03T03:00:02+00:00",
                 "last_updated": "2027-01-03T03:00:02+00:00",
                 "context": {
-                  "id": "01MBCQTQTGTYA176B0HVEZR8CJ",
+                  "id": "01MBCQTQTGMPP2H0PS9XWQ79Z1",
                   "parent_id": null,
                   "user_id": null
                 }
@@ -56,7 +56,7 @@
                   "last_reported": "2027-01-03T03:00:02+00:00",
                   "last_updated": "2027-01-03T03:00:02+00:00",
                   "context": {
-                    "id": "01MBCQTQTGZ3JK99JT64FNGJ6E",
+                    "id": "01MBCQTQTGCAAE7FX1E1R84QX5",
                     "parent_id": null,
                     "user_id": null
                   }
@@ -71,7 +71,7 @@
                   "last_reported": "2027-01-03T03:00:02+00:00",
                   "last_updated": "2027-01-03T03:00:02+00:00",
                   "context": {
-                    "id": "01MBCQTQTGVW94DJ8XQK58948Z",
+                    "id": "01MBCQTQTGZ5P1YZSQMGR16WBH",
                     "parent_id": null,
                     "user_id": null
                   }
@@ -93,7 +93,7 @@
               "lux_threshold": 0,
               "tick_area": null,
               "trigger_id": "motion_on",
-              "schedule": "1bb0b0b291b6414126f4562e73fe6851",
+              "schedule": "99363f736f0d54fd9f211efea96c5632",
               "override_protection_on": true,
               "room_id": "automation.room",
               "adaptive_sensor": "sensor.test_flare",
@@ -146,8 +146,8 @@
             "timestamp": "2027-01-03T03:00:02+00:00",
             "changed_variables": {
               "context": {
-                "id": "01MBCQTQTGD7BRF8WBRG8SAK3D",
-                "parent_id": "01MBCQTQTGVW94DJ8XQK58948Z",
+                "id": "01MBCQTQTG207BFEJ9ZTTVNW1K",
+                "parent_id": "01MBCQTQTGZ5P1YZSQMGR16WBH",
                 "user_id": null
               },
               "room": {
@@ -319,12 +319,12 @@
             "result": {
               "result": false,
               "entities": [
-                "light.hall_lamp",
-                "light.hall_spot_3",
                 "light.hall_spot_2",
-                "light.hall_pendant",
                 "light.hall_spot_1",
-                "light.hall_spot_4"
+                "light.hall_lamp",
+                "light.hall_spot_4",
+                "light.hall_spot_3",
+                "light.hall_pendant"
               ]
             }
           }
@@ -657,7 +657,7 @@
         },
         "variables": {
           "trigger_id": "{% if trigger is defined and trigger.idx is defined and trigger.idx | int(-1) >= 10 %}additional {%- elif trigger is defined and trigger.id is defined %}{{ trigger.id }} {%- else %}{{ none }}{% endif %}",
-          "schedule": "1bb0b0b291b6414126f4562e73fe6851",
+          "schedule": "99363f736f0d54fd9f211efea96c5632",
           "override_protection_on": true,
           "room_id": "{{ this.entity_id if override_protection_on else none }}",
           "adaptive_sensor": "{{ device_entities(schedule) | select('match', '^sensor\\\\.') | first | default(none) }}\n",
@@ -681,7 +681,7 @@
             "id": "phase_change",
             "trigger": "event.received",
             "target": {
-              "device_id": "1bb0b0b291b6414126f4562e73fe6851"
+              "device_id": "99363f736f0d54fd9f211efea96c5632"
             },
             "options": {
               "event_type": [
@@ -1148,7 +1148,7 @@
         "use_blueprint": {
           "path": "flare/flare.yaml",
           "input": {
-            "schedule": "1bb0b0b291b6414126f4562e73fe6851",
+            "schedule": "99363f736f0d54fd9f211efea96c5632",
             "room_target": {
               "entity_id": [
                 "light.hall_pendant",
@@ -1165,8 +1165,8 @@
         }
       },
       "context": {
-        "id": "01MBCQTQTGD7BRF8WBRG8SAK3D",
-        "parent_id": "01MBCQTQTGVW94DJ8XQK58948Z",
+        "id": "01MBCQTQTG207BFEJ9ZTTVNW1K",
+        "parent_id": "01MBCQTQTGZ5P1YZSQMGR16WBH",
         "user_id": null
       }
     }
