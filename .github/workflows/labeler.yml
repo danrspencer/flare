@@ -1,16 +1,16 @@
 name: labeler
 
-# Labels a fork's pull request from labeler.yml. A pull request from this
-# repository is labelled by release-preview.yml instead, before it reads
-# the release notes the label decides.
+# Labels a fork's pull request from .github/labeler.yml once it's merged,
+# before the beta's release notes read the label (cut-beta.yml runs the
+# tests first). A pull request from this repository is labelled by
+# release-preview.yml instead, before it reads the same notes.
 #
-# pull_request_target, so a fork's pull request gets a token that can
-# label. Safe because nothing from the pull request is checked out or run:
-# the labeler reads its config from the base branch and the file list
-# from the API.
+# Not on the pull request itself: a fork's gets a read-only token, and
+# pull_request_target, the way round that, is blocked by default on public
+# repositories.
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
 
 permissions:
   contents: read
@@ -18,9 +18,27 @@ permissions:
 
 jobs:
   label:
-    if: github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/labeler@v5
+      # head.repo is null once the fork is deleted, which still counts.
+      - name: Which forks' pull requests this push merged
+        id: merged
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          COMMITS: ${{ join(github.event.commits.*.id, ' ') }}
+        run: |
+          set -o pipefail
+          for sha in $COMMITS; do
+            gh api "repos/$REPO/commits/$sha/pulls" \
+              -q '.[] | select(.merged_at and .base.ref == "main" and .head.repo.full_name != env.REPO) | .number'
+          done | sort -un > numbers
+          cat numbers
+          { echo "numbers<<EOF"; cat numbers; echo EOF; } >> "$GITHUB_OUTPUT"
+
+      # Only ever adds the label, so one added by hand stays.
+      - name: Label them
+        if: steps.merged.outputs.numbers != ''
+        uses: actions/labeler@v5
         with:
-          sync-labels: true
+          pr-number: ${{ steps.merged.outputs.numbers }}
