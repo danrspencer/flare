@@ -8,16 +8,18 @@ from __future__ import annotations
 from collections.abc import Callable
 
 from homeassistant.components.logbook import LOGBOOK_ENTRY_ENTITY_ID, LOGBOOK_ENTRY_MESSAGE, LOGBOOK_ENTRY_NAME
-from homeassistant.components.light import ATTR_BRIGHTNESS, ATTR_COLOR_TEMP_KELVIN, ATTR_RGB_COLOR
 from homeassistant.const import ATTR_ENTITY_ID
 from homeassistant.core import Event, HomeAssistant, callback
 
 from .const import (
+    ATTR_BRIGHTNESS,
+    ATTR_COLOR_TEMP_KELVIN,
     ATTR_CONTROLLED,
     ATTR_LATEST,
     ATTR_LIGHT,
     ATTR_LIGHTS,
     ATTR_LIVE,
+    ATTR_RGB_COLOR,
     ATTR_ROOM,
     ATTR_ROOMS,
     DOMAIN,
