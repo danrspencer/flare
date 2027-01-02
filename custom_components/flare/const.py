@@ -1,5 +1,10 @@
 from enum import StrEnum
 
+from homeassistant.components.light import (
+    LightEntityCapabilityAttribute,
+    LightEntityStateAttribute,
+    LightServiceArgument,
+)
 from homeassistant.const import STATE_UNAVAILABLE, STATE_UNKNOWN
 from homeassistant.core import State
 
@@ -9,6 +14,19 @@ NAME = "FLARE"
 
 # What HA reports for an entity it can't reach, or hasn't heard from yet.
 UNREACHABLE_STATES = frozenset({STATE_UNAVAILABLE, STATE_UNKNOWN})
+
+# A light's attributes. Plain strings rather than HA's enum members, because
+# they key the claims, events and service responses, and a template printing
+# a dict shows a member as <LightEntityStateAttribute...>.
+ATTR_BRIGHTNESS = LightEntityStateAttribute.BRIGHTNESS.value
+ATTR_COLOR_MODE = LightEntityStateAttribute.COLOR_MODE.value
+ATTR_COLOR_TEMP_KELVIN = LightEntityStateAttribute.COLOR_TEMP_KELVIN.value
+ATTR_RGB_COLOR = LightEntityStateAttribute.RGB_COLOR.value
+ATTR_XY_COLOR = LightEntityStateAttribute.XY_COLOR.value
+ATTR_MAX_COLOR_TEMP_KELVIN = LightEntityCapabilityAttribute.MAX_COLOR_TEMP_KELVIN.value
+ATTR_MIN_COLOR_TEMP_KELVIN = LightEntityCapabilityAttribute.MIN_COLOR_TEMP_KELVIN.value
+ATTR_SUPPORTED_COLOR_MODES = LightEntityCapabilityAttribute.SUPPORTED_COLOR_MODES.value
+ATTR_TRANSITION = LightServiceArgument.TRANSITION.value
 
 
 def is_reachable(state: State | None) -> bool:

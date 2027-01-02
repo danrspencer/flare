@@ -9,7 +9,7 @@ import asyncio
 from typing import Any
 
 import voluptuous as vol
-from homeassistant.components.light import ATTR_BRIGHTNESS, ATTR_TRANSITION, VALID_BRIGHTNESS, VALID_TRANSITION
+from homeassistant.components.light import VALID_BRIGHTNESS, VALID_TRANSITION
 from homeassistant.components.light import DOMAIN as LIGHT_DOMAIN
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import ATTR_ENTITY_ID, SERVICE_TURN_OFF, SERVICE_TURN_ON
@@ -21,9 +21,11 @@ from homeassistant.helpers import entity_registry as er
 from homeassistant.util import dt as dt_util
 
 from ..const import (
+    ATTR_BRIGHTNESS,
     ATTR_ENTITIES,
     ATTR_ROOM_ENTITIES,
     ATTR_ROOM_ID,
+    ATTR_TRANSITION,
     CONF_MIN_BRIGHTNESS_CHANGE,
     CONF_MIN_COLOR_TEMP_CHANGE,
     CONF_TWO_STEP_MODELS,

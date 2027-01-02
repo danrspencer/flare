@@ -9,12 +9,10 @@ from pathlib import Path
 from typing import Any
 
 from homeassistant.components.light import (
-    ATTR_BRIGHTNESS,
-    ATTR_COLOR_TEMP_KELVIN,
-    ATTR_RGB_COLOR,
     ColorMode,
     LightEntity,
     LightEntityFeature,
+    LightServiceArgument,
 )
 from homeassistant.config_entries import ConfigSubentryData
 from homeassistant.core import Context, HomeAssistant
@@ -124,15 +122,15 @@ class FakeBulb(LightEntity):
         self._actual = None
         self._attr_is_on = True
         self._attr_available = True
-        has_colour = ATTR_COLOR_TEMP_KELVIN in kwargs or ATTR_RGB_COLOR in kwargs
-        brightness_changing = ATTR_BRIGHTNESS in kwargs and kwargs[ATTR_BRIGHTNESS] != self._attr_brightness
-        if ATTR_BRIGHTNESS in kwargs:
-            self._attr_brightness = kwargs[ATTR_BRIGHTNESS]
+        has_colour = LightServiceArgument.COLOR_TEMP_KELVIN in kwargs or LightServiceArgument.RGB_COLOR in kwargs
+        brightness_changing = LightServiceArgument.BRIGHTNESS in kwargs and kwargs[LightServiceArgument.BRIGHTNESS] != self._attr_brightness
+        if LightServiceArgument.BRIGHTNESS in kwargs:
+            self._attr_brightness = kwargs[LightServiceArgument.BRIGHTNESS]
         if self._needs_two_step and brightness_changing and has_colour:
             self.async_write_ha_state()
             return
-        if ATTR_COLOR_TEMP_KELVIN in kwargs:
-            kelvin = kwargs[ATTR_COLOR_TEMP_KELVIN]
+        if LightServiceArgument.COLOR_TEMP_KELVIN in kwargs:
+            kelvin = kwargs[LightServiceArgument.COLOR_TEMP_KELVIN]
             if self._reports_via_rgb:
                 self._attr_color_mode = ColorMode.RGB
                 self._attr_rgb_color = color_util.color_temperature_to_rgb(kelvin)
@@ -141,9 +139,9 @@ class FakeBulb(LightEntity):
                 self._attr_color_mode = ColorMode.COLOR_TEMP
                 self._attr_color_temp_kelvin = kelvin
                 self._attr_rgb_color = None
-        if ATTR_RGB_COLOR in kwargs:
+        if LightServiceArgument.RGB_COLOR in kwargs:
             self._attr_color_mode = ColorMode.RGB
-            self._attr_rgb_color = kwargs[ATTR_RGB_COLOR]
+            self._attr_rgb_color = kwargs[LightServiceArgument.RGB_COLOR]
             self._attr_color_temp_kelvin = None
         self.async_write_ha_state()
 

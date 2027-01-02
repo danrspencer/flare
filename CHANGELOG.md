@@ -7,6 +7,12 @@ The version in `custom_components/flare/manifest.json` is what
 HACS shows as installed, so it and the release tag are checked against each other in
 CI — see `.github/workflows/release.yml`.
 
+## [2.2.3] - Unreleased
+
+### Fixed
+
+- Fixed the deprecation warnings FLARE logged on Home Assistant 2027.1.
+
 ## [2.2.2] - Unreleased
 
 ### Fixed

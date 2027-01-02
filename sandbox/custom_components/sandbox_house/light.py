@@ -15,17 +15,11 @@ from datetime import timedelta
 from typing import Any
 
 from homeassistant.components.light import (
-    ATTR_BRIGHTNESS,
-    ATTR_COLOR_MODE,
-    ATTR_COLOR_TEMP_KELVIN,
-    ATTR_HS_COLOR,
-    ATTR_RGB_COLOR,
-    ATTR_RGBW_COLOR,
-    ATTR_RGBWW_COLOR,
-    ATTR_XY_COLOR,
     ColorMode,
     LightEntity,
     LightEntityFeature,
+    LightEntityStateAttribute,
+    LightServiceArgument,
 )
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import STATE_ON
@@ -46,12 +40,12 @@ DEFAULT_KELVIN = 2700
 
 # Each colour mode's attribute, for the modes a bulb keeps a value in.
 MODE_ATTRIBUTES = {
-    ColorMode.COLOR_TEMP: ATTR_COLOR_TEMP_KELVIN,
-    ColorMode.HS: ATTR_HS_COLOR,
-    ColorMode.RGB: ATTR_RGB_COLOR,
-    ColorMode.RGBW: ATTR_RGBW_COLOR,
-    ColorMode.RGBWW: ATTR_RGBWW_COLOR,
-    ColorMode.XY: ATTR_XY_COLOR,
+    ColorMode.COLOR_TEMP: LightServiceArgument.COLOR_TEMP_KELVIN,
+    ColorMode.HS: LightServiceArgument.HS_COLOR,
+    ColorMode.RGB: LightServiceArgument.RGB_COLOR,
+    ColorMode.RGBW: LightServiceArgument.RGBW_COLOR,
+    ColorMode.RGBWW: LightServiceArgument.RGBWW_COLOR,
+    ColorMode.XY: LightServiceArgument.XY_COLOR,
 }
 
 
@@ -119,8 +113,8 @@ class Bulb(LightEntity, RestoreEntity):
             return
         self._attr_is_on = last.state == STATE_ON
         if self._attr_brightness is not None:
-            self._attr_brightness = last.attributes.get(ATTR_BRIGHTNESS) or self._attr_brightness
-        mode = last.attributes.get(ATTR_COLOR_MODE)
+            self._attr_brightness = last.attributes.get(LightEntityStateAttribute.BRIGHTNESS) or self._attr_brightness
+        mode = last.attributes.get(LightEntityStateAttribute.COLOR_MODE)
         if mode in self._kind.modes and mode in MODE_ATTRIBUTES:
             value = last.attributes.get(MODE_ATTRIBUTES[mode])
             if value is not None:
@@ -147,11 +141,11 @@ class Bulb(LightEntity, RestoreEntity):
         if self._booting():
             return
         self._attr_is_on = True
-        if self._attr_brightness is not None and (brightness := kwargs.get(ATTR_BRIGHTNESS)) is not None:
+        if self._attr_brightness is not None and (brightness := kwargs.get(LightServiceArgument.BRIGHTNESS)) is not None:
             self._attr_brightness = (
                 max(1, round(round(brightness / 2.55) * 2.55)) if self._kind.coarse else brightness
             )
-        if (kelvin := kwargs.get(ATTR_COLOR_TEMP_KELVIN)) is not None:
+        if (kelvin := kwargs.get(LightServiceArgument.COLOR_TEMP_KELVIN)) is not None:
             self._set_kelvin(kelvin)
         for mode, attribute in MODE_ATTRIBUTES.items():
             if mode != ColorMode.COLOR_TEMP and (value := kwargs.get(attribute)) is not None:

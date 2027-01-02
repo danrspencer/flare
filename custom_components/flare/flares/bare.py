@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import Any
 
-from homeassistant.components.light import ATTR_TRANSITION
+from ..const import ATTR_TRANSITION
 
 # A transition says how, not what, so a turn-on carrying only one is still bare.
 _IGNORED = frozenset({ATTR_TRANSITION})
