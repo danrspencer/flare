@@ -463,6 +463,7 @@ generated list of merged pull requests under it, minus any labelled `repo`
 a pull request whose every file is repo plumbing - CI, scripts, tests, contributor docs - and
 removed again if it later touches anything else. Docs and README changes stay in. To leave
 out any other pull request, label it once it's merged; before then the next push re-checks it.
+A fork's pull request is labelled when it's merged (`labeler.yml`), since its own runs can't.
 
 **Every entry credits the people behind it**: whoever submitted the fix, and whoever raised
 the issue it answers, as "Thanks to @user ([#123](link))" at the end of the entry, linking the
